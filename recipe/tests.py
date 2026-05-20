@@ -30,3 +30,7 @@ class RecipeViewsTest(TestCase):
         
         self.assertEqual(len(response.context['recipes']), 12)
         self.assertEqual(response.context['category'], self.category)
+
+    def test_category_detail_view_404(self):
+        response = self.client.get(reverse('category_detail', args=[999]))
+        self.assertEqual(response.status_code, 404)
